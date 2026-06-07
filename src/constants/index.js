@@ -131,16 +131,18 @@ export const PROJECTS = [
 
 export const PUBLICATIONS = [
     {
-        title: "Optimizing React Rendering Performance",
-        venue: "Medium / Dev.to",
-        date: "2024",
-        link: "#",
+        title: "AI-Driven Brain Signal Analysis for Early Detection and Diagnosis of Neurological Disorders",
+        venue: "8th International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA)",
+        date: "2026",
+        publisher: "IEEE Xplore Digital Library",
+        link: "https://ieeexplore.ieee.org/document/11537187",
     },
     {
-        title: "The Future of UI: Glassmorphism & Neumorphism",
-        venue: "UX Collective",
-        date: "2023",
-        link: "#",
+        title: "Temporal and Spatial Dynamics of Public Transit in Istanbul: A Data-Driven Analysis of Passenger Demand Patterns",
+        venue: "8th International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA)",
+        date: "2026",
+        publisher: "IEEE Xplore Digital Library",
+        link: "https://ieeexplore.ieee.org/document/11537204",
     },
 ];
 

@@ -28,7 +28,7 @@ const Academic = () => {
                             </div>
                             <div className="flex-1">
                                 <h3 className="text-lg font-semibold text-white mb-1">{pub.title}</h3>
-                                <p className="text-gray-400 text-sm">{pub.venue} • <span className="text-neon-cyan">{pub.date}</span></p>
+                                <p className="text-gray-400 text-sm">{pub.venue} • <span className="text-neon-cyan">{pub.date}</span><br></br>• {pub.publisher}</p>
                             </div>
                             <a
                                 href={pub.link}
