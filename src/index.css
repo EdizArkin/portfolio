@@ -62,7 +62,7 @@
 
   @media (scripting: none) {
     .needs-js {
-      display: none;
+      display: none !important;
     }
   }
 
