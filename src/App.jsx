@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TechStack from './components/TechStack';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Academic from './components/Academic';
 import Footer from './components/Footer';
 import Background from './components/Background';
@@ -18,9 +19,10 @@ function App() {
 
       <main>
         <Hero />
-        <TechStack />
         <Projects />
+        <Experience />
         <Academic />
+        <TechStack />
       </main>
 
       <Footer />

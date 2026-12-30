@@ -5,7 +5,7 @@ const Footer = () => {
     return (
         <footer id="contact" className="py-12 border-t border-white/10 bg-black/20 backdrop-blur-sm relative z-10">
             <div className="container mx-auto px-4 text-center">
-                <h2 className="text-3xl font-bold mb-8 text-white">Let's <span className="text-neon-cyan">Connect</span></h2>
+                <h2 className="text-3xl font-bold mb-8 text-white">Contact</h2>
                 <div className="flex justify-center gap-8 mb-8">
                     {SOCIAL_LINKS.map((link, index) => (
                         <a
