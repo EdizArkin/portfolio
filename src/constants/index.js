@@ -139,7 +139,7 @@ export const EXPERIENCE = [
         role: "Research Fellow",
         organization: "Freya (YC S25)",
         period: "Sep 2026 – present",
-        description: "Member of a community of independent AI researchers. I wrote \"PaliGemma 2: Should a Vision-Language Model Think Bigger or See Better?\", with my own Turkish scene-text OCR experiment comparing the 224 px and 448 px checkpoints.",
+        description: "Selected through YZ50, Freya's programme for AI researchers in Türkiye. I wrote \"PaliGemma 2: Should a Vision-Language Model Think Bigger or See Better?\", with my own Turkish scene-text OCR experiment comparing the 224 px and 448 px checkpoints.",
         links: [
             { label: "Medium", href: "https://medium.com/@arkinediz" },
             { label: "Experiment code", href: "https://github.com/EdizArkin/yz50/tree/main/researchFellow/paligemma2" },
