@@ -28,7 +28,7 @@ const ProjectLinks = ({ title, links, details }) => (
 
 const Projects = () => {
     return (
-        <section id="work" className="space-y-32 py-24 md:space-y-48 md:py-36">
+        <section id="work" className="space-y-32 pb-24 pt-16 md:space-y-48 md:pb-36 md:pt-20">
             <h2 className="sr-only">Selected work</h2>
             {PROJECTS.map(({ title, meta, summary, intervals, demand, training, links, details }) => (
                 <article key={title} className="page-grid gap-y-5 md:items-baseline">

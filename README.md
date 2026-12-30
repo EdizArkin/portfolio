@@ -24,7 +24,7 @@ This adds the canonical link, the sitemap and an absolute address for the previe
 
 ## The sky
 
-The background shows the real sky over Samsun on 30 December 2026 at 20:30 local time. `scripts/sky.py` draws it from the [HYG Database](https://github.com/astronexus/HYG-Database). `src/assets/sky.svg` and `public/og.jpg` are derived from that data and are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The background shows the real sky over Samsun on 30 December 2026 from 20:30 local time, turning 60 times faster than in reality. The shooting stars are decoration. `scripts/sky.py` makes the data from the [HYG Database](https://github.com/astronexus/HYG-Database). `src/assets/sky.svg`, `src/assets/stars.json` and `public/og.jpg` are derived from that data and are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## License
 

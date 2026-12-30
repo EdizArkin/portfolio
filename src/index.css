@@ -66,10 +66,45 @@
     }
   }
 
-  /* The sky stays still while the page moves over it. */
   .sky {
-    @apply fixed inset-x-0 top-0 -z-10 h-lvh bg-cover;
+    @apply fixed inset-x-0 top-0 -z-10 h-lvh;
+    background: linear-gradient(#080c18, #111b35);
+  }
+
+  /* Darkens the sky behind the reading column and leaves it open at the sides. */
+  .shade {
+    @apply relative isolate;
+  }
+
+  .shade::before {
+    @apply absolute inset-0 -z-10 bg-night/80;
+    content: "";
+  }
+
+  .shade-start::before {
+    mask-image: linear-gradient(transparent, #000 18rem);
+  }
+
+  @media (min-width: 1024px) {
+    .shade::before {
+      background: linear-gradient(90deg, rgb(10 15 28 / 0.3), rgb(10 15 28 / 0.84) calc(50% - 32rem), rgb(10 15 28 / 0.84) calc(50% + 28rem), rgb(10 15 28 / 0.3));
+    }
+  }
+
+  /* Quiets the stars behind the opening text, without a visible edge. */
+  .calm {
+    @apply relative isolate;
+  }
+
+  .calm::before {
+    @apply absolute -inset-x-16 -inset-y-20 -z-10;
+    content: "";
+    background: radial-gradient(closest-side, rgb(10 15 28 / 0.8) 45%, transparent);
+  }
+
+  /* Shown until the moving sky is ready, and always without JavaScript or with reduced motion. */
+  .sky-still {
+    @apply absolute inset-0 bg-cover bg-center;
     background-image: url("./assets/sky.svg");
-    background-position: 68% 0;
   }
 }

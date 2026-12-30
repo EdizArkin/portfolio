@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import Sky from './components/Sky';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
@@ -8,20 +9,22 @@ import TechStack from './components/TechStack';
 import Footer from './components/Footer';
 
 function App() {
+  const [paused, setPaused] = useState(false);
+
   return (
     <>
-      <div className="sky" aria-hidden="true" />
+      <Sky paused={paused} />
       <Navbar />
       <main>
-        <Hero />
-        <div className="bg-night/[.94]">
+        <Hero paused={paused} onTogglePause={() => setPaused(!paused)} />
+        <div className="shade shade-start">
           <Projects />
           <Experience />
           <Academic />
           <TechStack />
         </div>
       </main>
-      <div className="bg-night/[.94] pt-8">
+      <div className="shade pt-8">
         <Footer />
       </div>
     </>
