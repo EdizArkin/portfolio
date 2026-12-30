@@ -1,28 +1,75 @@
+@import "@fontsource-variable/commissioner/flar.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-deep-navy text-white overflow-x-hidden;
-  margin: 0;
-  padding: 0;
-  font-family: 'Inter', sans-serif;
+@layer base {
+  body {
+    @apply bg-night font-sans text-base text-ink antialiased font-[370];
+  }
+
+  /* Headings use the flared cut of the typeface, text the plain one. */
+  h1,
+  h2,
+  h3,
+  .flared {
+    font-variation-settings: "FLAR" 100;
+    @apply font-medium tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-star;
+  }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
+@layer components {
+  /* One grid for the whole page: a side column and a main column. */
+  .page-grid {
+    @apply mx-auto grid w-full max-w-6xl gap-x-12 px-6 md:grid-cols-[13rem_1fr] md:px-10;
+  }
 
-::-webkit-scrollbar-track {
-  background: #0a0a1f;
-}
+  .link {
+    @apply underline decoration-star/60 decoration-1 underline-offset-[6px] hover:decoration-star hover:decoration-2;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #9d4edd;
-  border-radius: 4px;
-}
+  /* "Details" sits in the link row; its text opens below the row. */
+  .details summary {
+    @apply inline-block cursor-pointer;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #00f5d4;
+  .details summary::after {
+    content: " +";
+  }
+
+  .details[open] summary::after {
+    content: " −";
+  }
+
+  /* The range is one thumb wider than the chart, so the thumb sits exactly under the marker. */
+  .checkpoint-range {
+    @apply -mx-3 h-11 w-[calc(100%+1.5rem)] cursor-pointer appearance-none;
+    background: linear-gradient(theme("colors.muted"), theme("colors.muted")) center / calc(100% - 1.5rem) 2px no-repeat;
+  }
+
+  .checkpoint-range::-webkit-slider-thumb {
+    @apply h-6 w-6 appearance-none rounded-full border-0 bg-star;
+  }
+
+  .checkpoint-range::-moz-range-thumb {
+    @apply h-6 w-6 rounded-full border-0 bg-star;
+  }
+
+  @media (scripting: none) {
+    .needs-js {
+      display: none;
+    }
+  }
+
+  /* The sky stays still while the page moves over it. */
+  .sky {
+    @apply fixed inset-x-0 top-0 -z-10 h-lvh bg-cover;
+    background-image: url("./assets/sky.svg");
+    background-position: 68% 0;
+  }
 }

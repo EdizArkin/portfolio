@@ -1,32 +1,30 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import TechStack from './components/TechStack';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Academic from './components/Academic';
+import TechStack from './components/TechStack';
 import Footer from './components/Footer';
-import Background from './components/Background';
-import MouseTrail from './components/MouseTrail';
 
 function App() {
   return (
-    <div className="relative min-h-screen text-white overflow-hidden selection:bg-neon-cyan/30 selection:text-neon-cyan">
-      <Background />
-      <MouseTrail />
-
+    <>
+      <div className="sky" aria-hidden="true" />
       <Navbar />
-
       <main>
         <Hero />
-        <Projects />
-        <Experience />
-        <Academic />
-        <TechStack />
+        <div className="bg-night/[.94]">
+          <Projects />
+          <Experience />
+          <Academic />
+          <TechStack />
+        </div>
       </main>
-
-      <Footer />
-    </div>
+      <div className="bg-night/[.94] pt-8">
+        <Footer />
+      </div>
+    </>
   );
 }
 

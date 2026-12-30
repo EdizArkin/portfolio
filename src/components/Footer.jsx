@@ -1,25 +1,27 @@
 import React from 'react';
-import { SOCIAL_LINKS } from '../constants';
+import { EMAIL, SOCIAL_LINKS } from '../constants';
+import Section from './Section';
 
 const Footer = () => {
     return (
-        <footer id="contact" className="py-12 border-t border-white/10 bg-black/20 backdrop-blur-sm relative z-10">
-            <div className="container mx-auto px-4 text-center">
-                <h2 className="text-3xl font-bold mb-8 text-white">Contact</h2>
-                <div className="flex justify-center gap-8 mb-8">
-                    {SOCIAL_LINKS.map((link, index) => (
-                        <a
-                            key={index}
-                            href={link.href}
-                            className="p-4 rounded-full bg-white/5 border border-white/10 hover:bg-cosmic-purple/20 hover:border-cosmic-purple hover:scale-110 hover:shadow-[0_0_15px_rgba(157,78,221,0.5)] transition-all duration-300 text-white group"
-                            aria-label={link.label}
-                        >
-                            <link.icon size={24} className="group-hover:text-white transition-colors" />
-                        </a>
-                    ))}
+        <footer>
+            <Section id="contact" title="Contact">
+                <div className="page-grid mt-10">
+                    <div className="md:col-start-2">
+                        <a href={`mailto:${EMAIL}`} className="link text-lead">{EMAIL}</a>
+                        <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+                            {SOCIAL_LINKS.map((link) => (
+                                <li key={link.href}><a href={link.href} className="link">{link.label}</a></li>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
-                <p className="text-gray-500 text-sm">
-                    © {new Date().getFullYear()} Ediz Arkın Kobak. All rights reserved.
+            </Section>
+            <div className="page-grid pb-12 text-small text-muted">
+                <p className="max-w-2xl md:col-start-2">
+                    © 2026 Ediz Arkın Kobak. The stars are real: the sky over Samsun on 30 December 2026 at 20:30, drawn from the{' '}
+                    <a href="https://github.com/astronexus/HYG-Database" className="link">HYG Database</a>{' '}
+                    (<a href="https://creativecommons.org/licenses/by-sa/4.0/" className="link">CC BY-SA 4.0</a>).
                 </p>
             </div>
         </footer>

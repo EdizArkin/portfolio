@@ -1,80 +1,64 @@
 import React from 'react';
-import { EARLIER_WORK, PROJECTS } from '../constants';
+import { OTHER_PROJECTS, PROJECTS } from '../constants';
+import CheckpointSlider from './CheckpointSlider';
+import DemandMatrix from './DemandMatrix';
+import IntervalChart from './IntervalChart';
 
-const PARTS = [['problem', 'Problem'], ['approach', 'Approach'], ['result', 'Result'], ['limits', 'Limits']];
+const Meta = ({ lines }) => (
+    <p className="text-small text-muted">{lines.map((line) => <span key={line} className="block">{line}</span>)}</p>
+);
 
-const DemandTable = ({ windows, days, passengersMillions, caption }) => {
-    const max = Math.max(...passengersMillions.flat());
-
-    return (
-        <div className="overflow-x-auto mt-6" tabIndex={0} role="region" aria-label="Passenger demand table">
-            <table className="w-full text-sm text-center tabular-nums">
-                <caption className="caption-bottom text-left text-gray-400 pt-3">{caption}</caption>
-                <thead>
-                    <tr>
-                        <th scope="col" className="text-left font-normal text-gray-400 pr-2">Hour</th>
-                        {windows.map((w) => <th key={w} scope="col" className="font-normal text-gray-400 p-2 whitespace-nowrap">{w}</th>)}
-                    </tr>
-                </thead>
-                <tbody>
-                    {days.map((day, r) => (
-                        <tr key={day}>
-                            <th scope="row" className="text-left font-normal text-gray-400 pr-2">{day}</th>
-                            {passengersMillions[r].map((v, c) => (
-                                <td key={windows[c]} className="p-2" style={{ backgroundColor: `rgb(11 107 87 / ${v / max})` }}>{v.toFixed(1)}</td>
-                            ))}
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
-    );
-};
+const ProjectLinks = ({ title, links, details }) => (
+    <>
+        <ul className="float-left mr-8 flex gap-x-8">
+            {links.map((link) => (
+                <li key={link.href}><a href={link.href} aria-label={`${link.label}: ${title}`} className="link">{link.label}</a></li>
+            ))}
+        </ul>
+        {details && (
+            <details className="details">
+                <summary aria-label={`Details: ${title}`}>Details</summary>
+                <div className="clear-both max-w-2xl space-y-4 pt-6 text-muted">
+                    {details.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+            </details>
+        )}
+    </>
+);
 
 const Projects = () => {
     return (
-        <section id="work" className="py-16 relative z-10">
-            <div className="container mx-auto px-4 max-w-5xl">
-                <h2 className="text-3xl font-bold mb-10">Selected work</h2>
-                {PROJECTS.map((project) => (
-                    <article key={project.title} className="border-t border-white/20 py-10">
-                        <h3 className="text-2xl font-bold">{project.title}</h3>
-                        <p className="text-gray-400 mt-1 mb-6">{project.meta}</p>
-                        <dl className="grid gap-x-6 gap-y-4 md:grid-cols-[8rem_1fr]">
-                            {PARTS.map(([key, label]) => (
-                                <React.Fragment key={key}>
-                                    <dt className="font-semibold">{label}</dt>
-                                    <dd className="text-gray-300 leading-relaxed">
-                                        {project[key]}
-                                        {key === 'result' && project.resultSource && (
-                                            <> <a href={project.resultSource.href} className="text-neon-cyan underline underline-offset-4">{project.resultSource.label}</a>.</>
-                                        )}
-                                    </dd>
-                                </React.Fragment>
-                            ))}
-                        </dl>
-                        {project.demand && <DemandTable {...project.demand} />}
-                        {project.image && <img {...project.image} loading="lazy" className="w-full h-auto rounded-lg mt-6" />}
-                        <p className="text-sm text-gray-400 mt-6">{project.techStack.join(', ')}</p>
-                        <ul className="flex flex-wrap gap-x-6 gap-y-3 mt-3">
-                            {project.links.map((link) => (
-                                <li key={link.href}>
-                                    <a href={link.href} aria-label={`${link.label}: ${project.title}`} className="text-neon-cyan underline underline-offset-4">{link.label}</a>
-                                </li>
-                            ))}
-                        </ul>
-                    </article>
-                ))}
+        <section id="work" className="space-y-32 py-24 md:space-y-48 md:py-36">
+            <h2 className="sr-only">Selected work</h2>
+            {PROJECTS.map(({ title, meta, summary, intervals, demand, training, links, details }) => (
+                <article key={title} className="page-grid gap-y-5 md:items-baseline">
+                    <Meta lines={meta} />
+                    <div className="min-w-0">
+                        <h3 className="text-balance text-title">{title}</h3>
+                        <p className="mt-5 max-w-2xl text-pretty text-lead">{summary}</p>
+                        <div className="mb-10 mt-14">
+                            {intervals && <IntervalChart {...intervals} />}
+                            {demand && <DemandMatrix {...demand} />}
+                            {training && <CheckpointSlider {...training} />}
+                        </div>
+                        <ProjectLinks title={title} links={links} details={details} />
+                    </div>
+                </article>
+            ))}
 
-                <h2 className="text-2xl font-bold mt-10 mb-6">Earlier work</h2>
-                <ul className="space-y-6">
-                    {EARLIER_WORK.map((item) => (
-                        <li key={item.title}>
-                            <h3 className="font-semibold">
-                                {item.href ? <a href={item.href} className="text-neon-cyan underline underline-offset-4">{item.title}</a> : item.title}
-                                <span className="font-normal text-gray-400"> · {item.meta}</span>
-                            </h3>
-                            <p className="text-gray-300">{item.description}</p>
+            <div>
+                <div className="page-grid">
+                    <h2 className="text-title md:col-start-2">More projects</h2>
+                </div>
+                <ul className="mt-12 space-y-10">
+                    {OTHER_PROJECTS.map(({ title, meta, summary, links, details }) => (
+                        <li key={title} className="page-grid gap-y-2 md:items-baseline">
+                            <Meta lines={meta} />
+                            <div className="flow-root">
+                                <h3 className="text-lead">{title}</h3>
+                                <p className="mb-3 mt-1 max-w-2xl text-pretty">{summary}</p>
+                                {links && <ProjectLinks title={title} links={links} details={details} />}
+                            </div>
                         </li>
                     ))}
                 </ul>
