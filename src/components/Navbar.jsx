@@ -8,7 +8,7 @@ const Navbar = () => {
     return (
         <nav className="fixed w-full z-50 top-0 start-0 border-b border-white/10 bg-deep-navy/30 backdrop-blur-md">
             <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-                <a href="#" className="flex items-center space-x-3 rtl:space-x-reverse">
+                <a href="#about" className="flex items-center space-x-3 rtl:space-x-reverse">
                     <span className="self-center text-2xl font-bold whitespace-nowrap text-white tracking-wider">
                         EDIZ<span className="text-neon-cyan">.DEV</span>
                     </span>

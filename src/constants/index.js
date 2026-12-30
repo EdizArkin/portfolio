@@ -1,4 +1,10 @@
 import { Github, Linkedin, Mail, FileText, Code, Database, Layout, Server, Wrench } from "lucide-react";
+import profile from "../assets/images/profile.jpg";
+import multiCommSim from "../assets/images/MultiCommSim.png";
+import pyDBControl from "../assets/images/PyDBControl.png";
+import omnide from "../assets/images/Omnide.png";
+import classAssignment from "../assets/images/Class_assignment.jpg";
+import bookshook from "../assets/images/bookshook.png";
 
 export const NAV_LINKS = [
     { label: "About", href: "#about" },
@@ -12,8 +18,7 @@ export const HERO_CONTENT = {
     name: "Ediz Arkın Kobak",
     role: "Senior Computer Engineering Student",
     bio: "I craft immersive digital experiences with a focus on performance and aesthetics. Specializing in React, modern CSS, and creative interactions.",
-    image: "/src/assets/images/profile.jpg",
-    resumeLink: "/Kobak, Ediz Arkın - Resume, _04_09_2025.pdf",
+    image: profile,
 };
 
 export const TECH_STACK = [
@@ -25,7 +30,7 @@ export const TECH_STACK = [
             { name: "HTML", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
             { name: "CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
             { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-            { name: "TailwindCSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg" },
+            { name: "TailwindCSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" },
         ]
     },
     {
@@ -91,41 +96,36 @@ export const PROJECTS = [
         title: "MultiCommSim",
         description: "Designed and implemented a TCP-based communication simulator enabling multiple client-server peers over a single IP and port using Dockerized containers. Authored requirements and design documents, implemented backend logic in Java, and developed a modular React + TailwindCSS UI. Delivered an Optimization Report after decentralizing routing logic into individual containers, improving scalability and integration with satellite simulators.",
         techStack: ["Java", "Docker", "React", "TailwindCSS", "Flask"],
-        //demoLink: "#",
         githubLink: "https://github.com/EdizArkin/TUBITAK-UZAY-MultiCommSim",
-        image: "/src/assets/images/MultiCommSim.png",
+        image: multiCommSim,
     },
     {
         title: "PyDBControl",
         description: "Developed PyDBControl, a modular Python library for PostgreSQL database operations with centralized logging and dynamic SQL handling. Restructured the codebase into scalable components (connection, execution, table management) and finalized the project as an installable Python package. Authored a comprehensive Final Delivery Report and validated the library through external testing environments.",
         techStack: ["Python", "PostgreSQL"],
-        demoLink: "#",
-        githubLink: "#",
-        image: "/src/assets/images/PyDBControl.png",
+        githubLink: "https://github.com/EdizArkin/TUBITAK-UZAY-PyDBControl",
+        image: pyDBControl,
     },
     {
         title: "OmnIDE",
         description: "Developed an integrated assignment management environment featuring assignment creation, batch submission evaluation, and result tracking. Implemented a cross-platform Electron application with React + TypeScript frontend, FastAPI backend, and SQLite database; automated student code evaluation with output comparison.",
         techStack: ["React (TS)", "FastAPI", "Electron", "SQLite", "TailwindCSS"],
-        demoLink: "#",
-        githubLink: "#",
-        image: "/src/assets/images/Omnide.png",
+        githubLink: "https://github.com/EdizArkin/OmnIDEv1.1",
+        image: omnide,
     },
     {
         title: "Class Assignment System",
         description: "Collaborated on optimizing course assignment using the Best-Fit algorithm. The system imports data from CSV files into an SQLite database, handles course management, scheduling, and lists students and schedules. Developed a user-friendly desktop application.",
         techStack: ["SQL", "SQLite", "Java", "JavaFX"],
-        demoLink: "#",
-        githubLink: "#",
-        image: "/src/assets/images/Class_assignment.jpg",
+        githubLink: "https://github.com/EdizArkin/ClassAssignmentSystem",
+        image: classAssignment,
     },
     {
         title: "BOOKSHOOK",
         description: "Developed and deployed a desktop library management application named BOOKSHOOK for the course project for CE 216, which handles book addition, editing, deletion, cover management, and supports importing/exporting libraries in JSON format.",
         techStack: ["Java", "JavaFX"],
-        demoLink: "#",
-        githubLink: "#",
-        image: "/src/assets/images/bookshook.png",
+        githubLink: "https://github.com/EdizArkin/BOOKSHOOK",
+        image: bookshook,
     },
 ];
 
@@ -148,6 +148,6 @@ export const PUBLICATIONS = [
 
 export const SOCIAL_LINKS = [
     { icon: Github, href: "https://github.com/EdizArkin", label: "GitHub" },
-    { icon: Linkedin, href: "https://linkedin.com/in/ediz-ark%C4%B1n-kobak", label: "LinkedIn" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/ediz-arkin-kobak/", label: "LinkedIn" },
     { icon: Mail, href: "mailto:arkinediz@gmail.com", label: "Email" },
 ];

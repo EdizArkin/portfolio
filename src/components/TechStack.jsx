@@ -1,26 +1,20 @@
 import React from 'react';
 import { TECH_STACK } from '../constants';
-import { motion } from 'framer-motion';
 
 const TechStack = () => {
     return (
         <section id="tech-stack" className="py-20 relative z-10">
             <div className="container mx-auto px-4 max-w-5xl">
-                <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                <h2
                     className="text-4xl font-bold text-center mb-12 text-white"
                 >
                     Tech <span className="text-neon-cyan">Stack</span>
-                </motion.h2>
+                </h2>
 
                 <div className="flex flex-col gap-4">
                     {TECH_STACK.map((category, index) => (
-                        <motion.div
+                        <div
                             key={index}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.1 }}
                             className="flex flex-col md:flex-row items-center gap-6 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-neon-cyan/20 transition-colors duration-300"
                         >
                             {/* Category Header */}
@@ -45,7 +39,7 @@ const TechStack = () => {
                                     </div>
                                 ))}
                             </div>
-                        </motion.div>
+                        </div>
                     ))}
                 </div>
             </div>
